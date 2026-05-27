@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CORS Test</title>
+</head>
+<body>
+    <button onclick="fetchData()">Get Data from Server</button>
+    <pre id="output"></pre>
+
+    <script>
+        function fetchData() {
+            fetch("http://localhost:3000/data")
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById('output').textContent = JSON.stringify(data, null, 2);
+                })
+                .catch(err => {
+                    document.getElementById('output').textContent = 'Error: ' + err.message;
+                });
+        }
+    </script>
+</body>
+</html>
